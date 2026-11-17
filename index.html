@@ -583,6 +583,98 @@ textarea.veld{width:100%;min-height:84px;box-sizing:border-box;padding:12px 14px
 .versievoet{cursor:pointer}.statusbox{max-width:560px;width:100%;max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .loglijst{display:flex;flex-direction:column;gap:3px;font-size:12px}.logrij{display:grid;grid-template-columns:120px 70px 50px 1fr;gap:6px;background:var(--card2);border-radius:8px;padding:4px 8px;align-items:center}
 .logrij.fout b,.logrij.slot b{color:#FF8A7A}.logrij.ok b{color:#4ADE80}.logrij.herladen b,.logrij.handmatig b{color:#9CC2FF}
+/* ---------- Vandaag: frisser ontwerp. ALLES hieronder staat onder .grid-vandaag (of is nieuw), zodat andere tabs niet veranderen. ---------- */
+.cico,.kmid{display:contents}
+.cico{display:none}
+.grid-vandaag .card{border:1px solid rgba(255,255,255,.06);box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 26px rgba(0,0,0,.30)}
+.grid-vandaag .card h2{font-size:20px;letter-spacing:-.2px}
+.grid-vandaag .event{grid-template-columns:62px 40px minmax(0,1fr) auto auto;border-top-color:rgba(255,255,255,.06)}
+.grid-vandaag .event .tijd{grid-column:1;grid-row:1;font-size:17px;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.grid-vandaag .event .cico{display:flex;grid-column:2;grid-row:1;width:40px;height:40px;border-radius:12px;border:1px solid;align-items:center;justify-content:center}
+.grid-vandaag .event .etitel{grid-column:3;grid-row:1}
+.grid-vandaag .event .pillen{grid-column:4;grid-row:1}
+.grid-vandaag .event .potloodknop{grid-column:5;grid-row:1}
+.grid-vandaag .etitel b{font-size:17px;letter-spacing:-.1px}
+.grid-vandaag .cat{background:transparent;padding:0;color:var(--dim);font-size:12px}
+.grid-vandaag .cat svg{display:none}
+.grid-vandaag .cat{padding:0 0 0 6px;border-left:1.5px solid #3A4152;line-height:1.1}
+.grid-vandaag .potloodknop{background:#222733;border-color:#30374A;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.grid-vandaag .event.morgen .cico{width:32px;height:32px;border-radius:10px;justify-self:start}
+.grid-vandaag .event.morgen .cico svg{width:18px;height:18px}
+.grid-vandaag .event.voorbij .cico{filter:saturate(.5)}
+@media (max-width:1240px){
+  .grid-vandaag .event{grid-template-columns:62px 40px minmax(0,1fr) auto}
+  .grid-vandaag .event .pillen{grid-column:3;grid-row:2}
+  .grid-vandaag .event .potloodknop{grid-column:4;grid-row:1}
+}
+@media (max-width:760px){
+  .grid-vandaag .event{grid-template-columns:48px 38px minmax(0,1fr) auto;column-gap:10px}
+  .grid-vandaag .event .tijd{font-size:15px}
+  .grid-vandaag .event .cico{width:38px;height:38px;border-radius:11px}
+  .grid-vandaag .etitel b{font-size:16px}
+}
+/* aftellen */
+.grid-vandaag .afteltegel{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"an ai" "ae ae" "aw aw" "ad ad" "ab ab";column-gap:6px;row-gap:1px;align-items:center;border:1px solid rgba(255,255,255,.05);border-top:4px solid;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.grid-vandaag .afteltegel .an{grid-area:an;font-size:40px;letter-spacing:-1px}
+.grid-vandaag .afteltegel .ai{grid-area:ai;width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(255,255,255,.07)}
+.grid-vandaag .afteltegel .ae{grid-area:ae}
+.grid-vandaag .afteltegel .aw{grid-area:aw;font-size:15px}
+.grid-vandaag .afteltegel .ad{grid-area:ad}
+.grid-vandaag .afteltegel .abalk{grid-area:ab}
+/* wie eet mee */
+.grid-vandaag .menuregel{border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:8px 12px}
+.grid-vandaag .menuregel>svg{box-sizing:content-box;padding:7px;border-radius:11px;background:rgba(255,184,92,.16);color:#FFB85C;flex:0 0 auto}
+.grid-vandaag .eter{padding:8px 2px;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.grid-vandaag .eter .n{font-weight:800}
+/* klusjes */
+.grid-vandaag .kregel.kind{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;grid-template-rows:auto auto;column-gap:10px;row-gap:0;align-items:center;min-height:0;padding:5px 0;border-top-color:rgba(255,255,255,.07)}
+.grid-vandaag .kregel.kind .kav{grid-column:1;grid-row:1 / span 2;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.grid-vandaag .kregel.kind .n{grid-column:2;grid-row:1;width:auto;max-width:100%;font-size:15px;line-height:1.25;white-space:nowrap}
+.grid-vandaag .kregel.kind .frac{grid-column:3;grid-row:1;color:#B9C0CE}
+.grid-vandaag .kregel.kind .kt{grid-column:4;grid-row:1;font-size:15px}
+.grid-vandaag .kregel.kind .kn{grid-column:2 / -1;grid-row:2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden;font-size:12.5px;line-height:1.3;color:#B4BBC9}
+.grid-vandaag .kregel.kind .kn.klaar{color:var(--ja)}
+.grid-vandaag .kregel.kind .kn.vraag{color:#9CC2FF}
+/* ronde 2: contrast, rijkere kaarten, duidelijkere iconen en schooltijden */
+.grid-vandaag .kolom{gap:13px}
+.grid-vandaag .kregel.kind{padding:3px 0}
+.grid-vandaag .eter{padding:6px 2px}
+.grid-vandaag .card{background:#1E222C;border-color:rgba(255,255,255,.085)}
+.grid-vandaag .weerbalk{background:#262B37}
+.grid-vandaag .menuregel,.grid-vandaag .afteltegel{background:#262B37}
+.grid-vandaag .event{padding:7px 0}
+.grid-vandaag .event.voorbij{opacity:1}
+.grid-vandaag .event.voorbij .tijd,.grid-vandaag .event.voorbij .etitel b{color:#AEB6C6}
+.grid-vandaag .event.voorbij .etitel b{font-weight:700}
+.grid-vandaag .event.voorbij .cico{opacity:.7}
+.grid-vandaag .event.voorbij .pillen,.grid-vandaag .event.voorbij .potloodknop{opacity:.75}
+.grid-vandaag .event:not(.voorbij):not(.morgen) .etitel b{color:#fff}
+.grid-vandaag .event:not(.voorbij) .tijd{color:#fff}
+.grid-vandaag .event .cico{width:42px;height:42px;border-radius:13px;border-width:1.5px;background-blend-mode:normal}
+.grid-vandaag .event .cico svg{width:25px;height:25px;stroke-width:2.1}
+.grid-vandaag .event.morgen .cico{width:32px;height:32px}
+.grid-vandaag .event.morgen .cico svg{width:19px;height:19px}
+.grid-vandaag .event{grid-template-columns:62px 42px minmax(0,1fr) auto auto}
+.grid-vandaag .wie{color:#C3CAD8;font-size:13px}
+.grid-vandaag .cat{color:#B4BBC9}
+.grid-vandaag .notitie{color:#C3CAD8}
+.grid-vandaag .pil{font-size:12.5px;font-weight:900}
+@media (max-width:1240px){.grid-vandaag .event{grid-template-columns:62px 42px minmax(0,1fr) auto}}
+@media (max-width:760px){.grid-vandaag .event{grid-template-columns:48px 40px minmax(0,1fr) auto}.grid-vandaag .event .cico{width:40px;height:40px}}
+.grid-vandaag .sskop{font-size:14px;color:#C3CAD8}
+.grid-vandaag .sschip{background:#262B37;border:1.5px solid rgba(255,255,255,.08);padding:5px 8px 5px 5px;gap:6px}
+.grid-vandaag .sschip b{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
+.grid-vandaag .sschip.leeg{background:rgba(178,141,255,.10);border-color:#B28DFF}
+.grid-vandaag .sschip.leeg b{font-size:17px}
+.grid-vandaag .ssico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;line-height:1}
+.grid-vandaag .ssico.gym{background:rgba(255,184,92,.18);color:#FFB85C}
+.grid-vandaag .ssico.tas{background:rgba(127,174,255,.18);color:#7FAEFF}
+@media (max-width:520px){.grid-vandaag .sschip{padding:5px 2px}.grid-vandaag .sschip b{font-size:14px}}
+/* subtiele aanraak-feedback, geen bewegende elementen */
+.grid-vandaag .eter,.grid-vandaag .potloodknop,.grid-vandaag .kregel,.grid-vandaag .afteltegel,.grid-vandaag .menuregel,.grid-vandaag .pil,.grid-vandaag .chip{transition:transform .12s ease,box-shadow .12s ease,background-color .12s ease}
+.grid-vandaag .eter:active,.grid-vandaag .potloodknop:active,.grid-vandaag .afteltegel:active,.grid-vandaag .menuregel:active,.grid-vandaag .pil:active,.grid-vandaag .chip:active{transform:scale(.96)}
+.grid-vandaag .kregel:active{background:rgba(255,255,255,.04)}
+@media (prefers-reduced-motion:reduce){.grid-vandaag *{transition:none !important}.grid-vandaag *:active{transform:none !important}}
 </style>
 </head>
 <body>
@@ -787,6 +879,39 @@ function esc(s) {
 var CATEGORIEEN = [['sport', 'Sport'], ['zwemmen', 'Zwemmen'], ['wielrennen', 'Wielrennen'], ['spelen', 'Spelen'], ['logeren', 'Logeren'],
   ['muziek', 'Muziek'], ['scouting', 'Scouting'], ['school', 'School'], ['bijles', 'Bijles/huiswerk'], ['zorg', 'Arts/zorg'],
   ['kapper', 'Kapper'], ['feest', 'Feest'], ['uitje', 'Uitje/vakantie'], ['werk', 'Werk'], ['oppas', 'Oppas'], ['overig', 'Overig']];
+/* ---------- Vandaag: categorie-iconen (Lucide-stijl, eigen set; svg() blijft ongemoeid) ---------- */
+var VICONS = {
+  sport: '<circle cx="12" cy="12" r="9"/><path d="m12 8 3.5 2.5-1.3 4h-4.4l-1.3-4z"/><path d="M12 3v5M15.5 10.5 20 9M14.2 14.5l2.8 3.5M9.8 14.5 7 18M8.5 10.5 4 9"/>',
+  zwemmen: '<circle cx="16.5" cy="5.5" r="2"/><path d="m5 12 4.5-3.5 4 2.5 2.5-2"/><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5S16 16 18 16s2-1.5 4-1.5"/><path d="M2 20.5c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/>',
+  wielrennen: '<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>',
+  spelen: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/>',
+  logeren: '<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>',
+  muziek: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  scouting: '<path d="M3.5 21 14 3M20.5 21 10 3M15.5 21 12 15l-3.5 6M2 21h20"/>',
+  school: '<path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17M6 5v17"/><path d="m4 6 8-4 8 4"/><circle cx="12" cy="9" r="2"/>',
+  bijles: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  zorg: '<path d="M11 2v2M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+  kapper: '<circle cx="6" cy="6" r="3"/><path d="M8.12 8.12 12 12M20 4 8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8 20 20"/>',
+  feest: '<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01"/>',
+  uitje: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  werk: '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  oppas: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+  overig: '<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/>'
+};
+/* Zachte tinten per categorie: bewust ánders dan de dag- en persoonskleuren, die ongemoeid blijven. */
+var VTINT = { sport: '#4FD1A5', zwemmen: '#56B8F0', wielrennen: '#8BD17C', spelen: '#FFB85C', logeren: '#B79BFF', muziek: '#F58FC0', scouting: '#9ACB6A',
+  school: '#7FAEFF', bijles: '#7FAEFF', zorg: '#FF8C97', kapper: '#D9A6FF', feest: '#FF9ECF', uitje: '#4FD6D0', werk: '#AEB8CC', oppas: '#FFC46B', overig: '#AEB8CC' };
+function vsvg(naam, maat) {
+  return '<svg width="' + maat + '" height="' + maat + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (VICONS[naam] || VICONS.overig) + '</svg>';
+}
+function vtint(c, a) {
+  var h = (VTINT[c] || VTINT.overig).replace('#', '');
+  return 'rgba(' + parseInt(h.substr(0, 2), 16) + ',' + parseInt(h.substr(2, 2), 16) + ',' + parseInt(h.substr(4, 2), 16) + ',' + a + ')';
+}
+function catIcoon(c) {
+  var k = VICONS[c] ? c : 'overig';
+  return '<span class="cico" style="color:' + (VTINT[k]) + ';background:' + vtint(k, .16) + ';border-color:' + vtint(k, .3) + '" title="' + esc(catNaam(c)) + '">' + vsvg(k, 22) + '</span>';
+}
 function catNaam(c) { var x = CATEGORIEEN.filter(function (k) { return k[0] === c; })[0]; return x ? x[1] : ''; }
 var bewerkA = null;
 var spaarForm = null;    // {kind, doel, punten}
@@ -937,7 +1062,7 @@ function verschuifKlok() {
 }
 
 /* ---------------- versie ---------------- */
-var VERSIE = '2026-11-13 08:00';   // moet gelijk zijn aan VERSIE in Code.gs
+var VERSIE = '2026-11-17 13:15';   // moet gelijk zijn aan VERSIE in Code.gs
 var inGoogle = /googleusercontent/.test(location.hostname);
 function versieTekst(v) { var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/); return m ? Number(m[3]) + ' ' + MAAND_KORT[Number(m[2]) - 1] + ' ' + m[4] : String(v || '?'); }
 /** Draait de server (Apps Script) een nieuwere versie dan deze pagina? Dan zo snel als het kan herladen. */
@@ -1275,8 +1400,8 @@ function vandaag() {
     var nog = !lijst.length ? 'Geen klusjes' : !open.length ? '✓ Alles gedaan' : open.map(function (c) { return c.klus; }).join(', ');
     var aangeboden = aanbodVoor(k);
     if (aangeboden.length) nog = 'Wil je ' + aangeboden.map(function (c) { return c.klus + ' van ' + ((persoon(c.kind) || {}).naam || ''); }).join(', ') + ' overnemen?';
-    return '<button type="button" class="kregel' + (jarigVandaag(k.id) ? ' feestrand' : '') + '" data-act="tab" data-id="klusjes" aria-label="' + esc(k.naam + ': ' + (lijst.length ? klaar + ' van ' + lijst.length + ' klusjes gedaan. ' : '') + nog + '. Tegoed ' + euro(verd - uit)) + '">' +
-      '<span class="dot" style="width:11px;height:11px;background:' + esc(k.kleur) + '"></span><span class="n">' + esc(k.naam) + vlam(k.id) + '</span>' +
+    return '<button type="button" class="kregel kind' + (jarigVandaag(k.id) ? ' feestrand' : '') + '" data-act="tab" data-id="klusjes" aria-label="' + esc(k.naam + ': ' + (lijst.length ? klaar + ' van ' + lijst.length + ' klusjes gedaan. ' : '') + nog + '. Tegoed ' + euro(verd - uit)) + '">' +
+      av(k, 28).replace('class="av"', 'class="av kav"') + '<span class="n">' + esc(k.naam) + vlam(k.id) + '</span>' +
       '<span class="kn' + (aangeboden.length ? ' vraag' : lijst.length && !open.length ? ' klaar' : '') + '">' + esc(nog) + '</span>' +
       '<span class="frac">' + (lijst.length ? klaar + '/' + lijst.length : '') + '</span>' +
       '<span class="kt" style="color:' + esc(k.kleur) + '">' + euro(verd - uit) + '</span></button>';
@@ -1382,7 +1507,7 @@ function afspraakRij(e, morgen, status) {
   }
   return '<div class="event' + (morgen ? ' morgen' : '') + (status ? ' ' + status : '') + '"><div class="tijd">' + esc(e.heleDag ? 'Hele dag' : e.tijd) +
     (status === 'bezig' ? '<span class="bezigtag">nu bezig</span>' : '') + '</div>' +
-    '<div class="etitel"><b>' + esc(e.titel) + '</b><div class="wie">' + wieHtml + cat + notitie + '</div></div>' + pillen +
+    catIcoon(e.categorie) + '<div class="etitel"><b>' + esc(e.titel) + '</b><div class="wie">' + wieHtml + cat + notitie + '</div></div>' + pillen +
     '<button type="button" class="potloodknop" data-act="detail" data-id="' + esc(e.sleutel) + '" aria-label="' + esc(e.titel) + ' bewerken">' + svg('potlood', 18) + '</button></div>';
 }
 
@@ -2101,8 +2226,8 @@ function schoolStrip() {
     var mee = (D.meenemen || []).filter(function (m) { return m.datum === dag.datum && m.kind === k.id; }).map(function (m) { return m.wat; });
     var tijd = x.vrij ? 'vrij' : x.leeg ? '?' : tijdKort(x.u);
     return '<button type="button" class="sschip' + (x.leeg ? ' leeg' : '') + (x.gw ? ' gw' : '') + '" data-act="tab" data-id="brood" aria-label="' + esc(k.naam + ': ' + (x.vrij ? 'vrij' : 'uit ' + tijd) + (x.gym && !x.vrij ? ', gymtas mee' : '') + (mee.length ? ', mee: ' + mee.join(', ') : '')) + '">' +
-      av(k, 22) + '<b>' + esc(tijd) + '</b>' + (x.gym && !x.vrij ? '<span class="ssico" title="Gymtas mee">👟</span>' : '') +
-      (mee.length ? '<span class="ssico" title="' + esc(mee.join(', ')) + '">🎒</span>' : '') + '</button>';
+      av(k, 22) + '<b>' + esc(tijd) + '</b>' + (x.gym && !x.vrij ? '<span class="ssico gym" title="Gymspullen mee">' + svg('schoen', 15) + '</span>' : '') +
+      (mee.length ? '<span class="ssico tas" title="' + esc(mee.join(', ')) + '">' + svg('tas', 15) + '</span>' : '') + '</button>';
   }).join('');
   return '<div class="schoolstrip"><div class="sskop">School ' + esc(dag.label.toLowerCase()) + ' · uit om</div><div class="ssrij" style="grid-template-columns:repeat(' + kids.length + ',minmax(0,1fr))">' + chips + '</div></div>';
 }
