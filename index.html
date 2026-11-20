@@ -1147,7 +1147,7 @@ function verschuifKlok() {
 }
 
 /* ---------------- versie ---------------- */
-var VERSIE = '2026-11-20 12:28';   // moet gelijk zijn aan VERSIE in Code.gs
+var VERSIE = '2026-11-20 12:41';   // moet gelijk zijn aan VERSIE in Code.gs
 var inGoogle = /googleusercontent/.test(location.hostname);
 function versieTekst(v) { var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/); return m ? Number(m[3]) + ' ' + MAAND_KORT[Number(m[2]) - 1] + ' ' + m[4] : String(v || '?'); }
 /** Draait de server (Apps Script) een nieuwere versie dan deze pagina? Dan zo snel als het kan herladen. */
@@ -1758,8 +1758,8 @@ function weekendBlok() {
   return '<section class="card wkcard" aria-label="Weekendklussen"><div class="wkkop"><div><h2>Weekendklussen</h2>' +
     '<div class="klein">Weekend ' + datumKort(zat) + ' – ' + datumKort(zon) + ' · meer punten verdienen (25 punten = € 1) · max. ' + wkMax() + ' per kind · aanmelden kan tot de klus klaar is</div></div>' +
     '<div class="chips"><button type="button" class="knop" data-act="wkVoorstel">+ Draag zelf een klus aan</button>' +
-    (mk ? '' : '<button type="button" class="knop2" data-act="wkBeheer">Beheren</button>') + '</div></div>' +
-    '<div class="wkrijen">' + (rijen || '<div class="leegtekst">Er staan nog geen weekendklussen. Een ouder zet ze klaar via Beheren.</div>') + vr + '</div></section>';
+    '</div></div>' +
+    '<div class="wkrijen">' + (rijen || '<div class="leegtekst">Er staan nog geen weekendklussen. Een ouder zet ze klaar via Klusjes beheren.</div>') + vr + '</div></section>';
 }
 
 function wkKinderen() {
@@ -2002,6 +2002,17 @@ function klusBeheer() {
   var wissel = alle.filter(function (c) { return c.kinderen.length > 1; });
   kaarten += kaart('<div class="rij" style="gap:10px"><span class="av" style="width:36px;height:36px;background:#9CC2FF;font-size:18px">↻</span>' +
     '<div style="font-size:18px;font-weight:900">Wisselt per week</div></div>', wissel, '#9CC2FF');
+  var wkl = ((D.weekend || {}).klussen || []).filter(function (x) { return x.status === 'open'; });
+  kaarten += '<section class="card" style="padding:18px"><div class="rij" style="gap:10px"><span class="av" style="width:36px;height:36px;background:#F2C14E;font-size:18px">★</span>' +
+    '<div style="font-size:18px;font-weight:900">Weekendklussen</div></div>' +
+    (wkl.map(function (x) {
+      var sub = x.punten + ' punten · ' + x.plekken + (x.plekken === 1 ? ' plek' : ' plekken') + (x.herhaal ? ' · elk weekend' : ' · eenmalig');
+      return '<button type="button" class="klus" data-act="wkBeheer" aria-label="' + esc(x.wat) + ', ' + esc(sub) + ', tik om weekendklussen te beheren">' +
+        '<span class="icoon" style="width:36px;height:36px;background:#F2C14E26;color:#F2C14E">' + svg('overig', 22) + '</span>' +
+        '<span class="ktekst">' + esc(x.wat) + '<span class="sub">' + esc(sub) + '</span></span>' +
+        '<span class="potlood" style="color:var(--muted);display:inline-flex">' + svg('potlood', 18) + '</span></button>';
+    }).join('') || '<div class="leegtekst">Nog geen weekendklussen</div>') +
+    '<button type="button" class="knop2" data-act="wkBeheer" style="align-self:flex-start;margin-top:8px">+ Weekendklus</button></section>';
   return '<main class="beheer" style="display:flex;flex-direction:column;gap:14px">' +
     '<div class="weekkop"><div><div style="font-size:22px;font-weight:900">Klusjes beheren</div><div class="klein" style="font-size:14px">Als ' + esc(ouderSessie.naam) +
     ' · wijzigingen gelden meteen · tik op een klus om hem aan te passen</div></div>' +
