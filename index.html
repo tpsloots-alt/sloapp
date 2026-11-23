@@ -759,6 +759,83 @@ body:is([data-tab=week],[data-tab=klusjes],[data-tab=brood],[data-tab=eten],[dat
 .wkwacht{color:var(--warn);font-size:12px;font-weight:800}
 .wkklaar{height:36px;padding:0 14px;font-size:14px}
 @media (max-width:760px){.wkrijen{grid-template-columns:minmax(0,1fr)}}
+.wkdag{margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.08)}
+.wkdagkop{font-weight:900;font-size:14px;color:var(--warn)}
+.wkdag .wkacties{margin-top:6px}
+
+/* ---- Klusjes: compact overzicht (kinderen, weekend, ouderlijst, onderbalk) ---- */
+body main.klov .kids{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;align-items:start}
+@media (min-width:1100px){body main.klov .kids:not(:has(> :nth-child(6))){grid-template-columns:repeat(5,minmax(0,1fr))}}
+body main.klov .kk{padding:12px !important;display:flex;flex-direction:column;gap:8px}
+.kkkop{display:flex;align-items:center;gap:8px}
+.kknaam{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.1}
+.kknaam b{font-size:16px;font-weight:900}
+.kknaam .klein{font-size:11px}
+.kkplus{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#262B37;color:var(--text);font-size:20px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.kkpts{display:flex;align-items:baseline;gap:6px}
+.kkpts .pts{font-size:30px;font-weight:900;line-height:1}
+.kkpts b{margin-left:auto;font-size:14px;font-weight:900}
+body main.klov .kk .balk{height:5px;flex:none}
+.kkrest{font-size:11px;margin-top:-4px}
+body main.klov .kk .doelblok{padding:0;gap:4px}
+body main.klov .kk .klus{min-height:40px;padding:5px 8px;gap:8px;border-radius:12px}
+body main.klov .kk .klus .kt{font-size:13px;line-height:1.15}
+body main.klov .kk .klus .pdots span{width:7px;height:7px}
+.kxtra{display:flex;flex-direction:column;gap:6px}
+.kxtra .xrij{padding:6px 8px;font-size:12px}
+.klonder{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:900px){.klonder{grid-template-columns:minmax(0,1fr)}}
+/* weekendklussen: een regel per klus */
+body main.klov .wkcard{padding:14px !important;gap:8px;border:1.5px solid rgba(245,184,61,.3) !important}
+body main.klov .wkkop{align-items:center;gap:10px;flex-wrap:nowrap}
+body main.klov .wkkop h2{margin:0;font-size:18px}
+.wkvoor{height:34px !important;min-height:34px;padding:0 12px !important;font-size:13px !important;white-space:nowrap}
+body main.klov .wkrijen{display:flex;flex-direction:column;gap:6px;max-height:300px;overflow-y:auto}
+body main.klov .wkrij{display:grid;grid-template-columns:32px minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;padding:7px 10px;border-radius:12px}
+.wkicoon{width:32px;height:32px;border-radius:9px;background:rgba(245,184,61,.16);color:var(--warn);display:inline-flex;align-items:center;justify-content:center}
+.wktekst{min-width:0}
+.wkwat{font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wksub{font-size:11px !important;margin:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body main.klov .wkpunten{display:flex;align-items:baseline;gap:2px;font-size:15px}
+body main.klov .wkpunten b{display:inline;font-size:16px}
+body main.klov .wkpunten span{font-size:10px}
+.wkacties{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.wkaan{height:34px !important;min-height:34px;padding:0 12px !important;font-size:13px !important;white-space:nowrap}
+.wkover{height:34px !important;min-height:34px;padding:0 10px !important;font-size:12px !important;white-space:nowrap}
+.wkdoen{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px 12px}
+body main.klov .wkwie{display:inline-flex;align-items:center;gap:6px;margin:0;font-size:13px}
+body main.klov .wkklaar{height:30px !important;min-height:30px;padding:0 10px !important;font-size:12px !important}
+.wkrij.voorstel{grid-template-columns:32px minmax(0,1fr);border:1.5px dashed #3A3F4C}
+/* ouderlijst met typveld */
+body main.klov .ouderkol{padding:14px !important;gap:8px}
+body main.klov .okkop{font-size:15px;font-weight:900;text-align:left;justify-content:flex-start}body main.klov .okkop *{text-align:left}.okquick .veld{flex:1 1 140px !important}.keuze.okq{padding:0 8px !important}.okadd{padding:0 12px !important}
+.okquick{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.okquick .veld{flex:1 1 180px;min-width:0;height:40px;font-size:14px}
+.okquick .okwie{flex:0 0 auto;gap:4px}
+.keuze.okq{height:34px;min-height:34px;padding:0 10px;font-size:13px}
+.okadd{height:40px !important;min-height:40px;padding:0 14px !important;font-size:14px !important}
+body main.klov .okbalk{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;flex-wrap:nowrap}
+body main.klov .okbalk>.oktegel{flex:0 0 auto;min-width:0;padding:0 4px 0 0;border-radius:10px;background:#262B37}
+body main.klov .oktegel .okhoofd{padding:6px 8px !important;gap:8px;min-height:36px}
+.okvinkje{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:2px solid #4a5166;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#101218}
+.oktegel.wacht .okvinkje,.okvinkje.klaar{background:var(--ja);border-color:var(--ja)}
+body main.klov .oktegel.af{padding:6px 8px;background:transparent}
+.okmeer{align-self:flex-start;background:none;border:none;color:var(--muted);font-size:12px;font-weight:800;padding:2px 0;text-decoration:underline}
+/* onderbalk */
+.kvoet{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.kvhint{flex:1 1 260px;font-size:12px}
+.kwacht{background:rgba(245,184,61,.16);color:var(--warn);border:1.5px solid rgba(245,184,61,.35);border-radius:12px;padding:0 14px;height:40px;font-size:14px;font-weight:900}
+/* telefoon van een kind: Vandaag | Weekend */
+.kschakel{display:flex;background:#1E222C;border-radius:14px;padding:4px;gap:4px}
+.kschakel button{flex:1;height:40px;border-radius:11px;border:none;background:transparent;color:var(--muted);font-size:15px;font-weight:900}
+.kschakel button[aria-selected=true]{background:var(--warn);color:#1b1400}
+.kbadge{display:inline-block;min-width:20px;padding:1px 6px;border-radius:99px;background:rgba(245,184,61,.25);color:var(--warn);font-size:12px}
+.kschakel button[aria-selected=true] .kbadge{background:rgba(0,0,0,.18);color:#1b1400}
+@media (max-width:640px){
+  body main.klov .wkrij{grid-template-columns:32px minmax(0,1fr) auto}
+  body main.klov .wkacties{grid-column:2/-1;justify-content:flex-start}
+  body main.klov .wkkop{flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -1000,6 +1077,8 @@ function catNaam(c) { var x = CATEGORIEEN.filter(function (k) { return k[0] === 
 var bewerkA = null;
 var spaarForm = null;    // {kind, doel, punten}
 var extraForm = null;    // {kind, wat, datum: 'vandaag'|'gisteren', voorstel}
+var klTab = 'vandaag';   // telefoon van een kind: 'vandaag' of 'weekend'
+var okQ = { wat: '', wie: '' };   // snel een ouderklus typen
 var wk = null;          // weekendklussen: {mode:'aanmelden'|'voorstel'|'beheer', klus, kind, dag, wat, omschrijving, punten, plekken, herhaal, fout, focus}
 var beoordeel = null;    // {punten: {id: n}, reden: {id: tekst}, geef: {kind, wat, punten}}
 var EXTRA_SNEL = [1, 2, 3, 5, 10, 25];      // formulier 'afspraak bewerken'
@@ -1076,7 +1155,7 @@ function isNacht() {
   return van > tot ? (nu >= van || nu < tot) : (nu >= van && nu < tot);
 }
 function iemandBezig() {
-  return !!(pin || keuze || detail || menuEdit || klusForm || helpDag || meeForm || wieKiezen || extraForm || wk || beoordeel || spaarForm || geven || straf || oppasForm || okForm || weerScherm || afvalScherm || aftelScherm || dagForm || weekForm || vastForm || kpiScherm || broodWeek || Object.keys(okWacht).length > 0);
+  return !!((okQ.wat && okQ.wat.length) || (document.activeElement && document.activeElement.id === 'ok-q') || pin || keuze || detail || menuEdit || klusForm || helpDag || meeForm || wieKiezen || extraForm || wk || beoordeel || spaarForm || geven || straf || oppasForm || okForm || weerScherm || afvalScherm || aftelScherm || dagForm || weekForm || vastForm || kpiScherm || broodWeek || Object.keys(okWacht).length > 0);
 }
 function toonNacht() {
   return tabletStand && !isMobiel() && Date.now() - laatsteAanraking > KLOK_NA_MS && !iemandBezig();
@@ -1147,7 +1226,7 @@ function verschuifKlok() {
 }
 
 /* ---------------- versie ---------------- */
-var VERSIE = '2026-11-20 12:41';   // moet gelijk zijn aan VERSIE in Code.gs
+var VERSIE = '2026-11-23 15:58';   // moet gelijk zijn aan VERSIE in Code.gs
 var inGoogle = /googleusercontent/.test(location.hostname);
 function versieTekst(v) { var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/); return m ? Number(m[3]) + ' ' + MAAND_KORT[Number(m[2]) - 1] + ' ' + m[4] : String(v || '?'); }
 /** Draait de server (Apps Script) een nieuwere versie dan deze pagina? Dan zo snel als het kan herladen. */
@@ -1608,10 +1687,11 @@ function ritChip(e, veld, label) {
 function klusjes() {
   if (beheer && ouderBeheer()) return klusBeheer();
   beheer = false;
+  var mk0 = mijnKind();
   var kaarten = zichtbareKinderen().map(function (k) {
     var pts = D.punten[k.id] || 0;
     var rest = pts < 0 ? 25 - pts : 25 - (pts % 25);
-    var maat = k.leeftijd && k.leeftijd < 6 ? 52 : k.leeftijd && k.leeftijd < 8 ? 46 : 36;
+    var maat = k.leeftijd && k.leeftijd < 6 ? 38 : k.leeftijd && k.leeftijd < 8 ? 34 : 30;
     var lijst = D.klusjes.filter(function (c) { return c.kind === k.id; });
     var knoppen = lijst.map(function (c) {
       var dots = ''; for (var i = 0; i < c.punten; i++) dots += '<span style="background:' + (c.gedaan ? '#4A5060' : esc(k.kleur)) + '"></span>';
@@ -1619,27 +1699,40 @@ function klusjes() {
       return '<button type="button" class="klus' + (c.gedaan ? ' isaf' : '') + (af ? ' afgekeurd' : '') + '" data-act="' + (c.gedaan ? 'klusStraf' : 'klus') + '" data-id="' + esc(c.id) + '"' + (af ? ' disabled' : '') +
         ' aria-label="' + esc(c.klus) + ', ' + c.punten + (c.punten === 1 ? ' punt' : ' punten') + (af ? ', niet echt gedaan' : c.gedaan ? ', gedaan. Ouder of oppas: tik als hij niet echt gedaan is' : '') + '">' +
         '<span class="icoon" style="width:' + maat + 'px;height:' + maat + 'px;background:' + (af ? 'rgba(255,138,122,.16)' : c.gedaan ? 'rgba(74,222,128,.16)' : esc(k.kleur) + '26') + ';color:' + (af ? 'var(--nee)' : c.gedaan ? 'var(--ja)' : esc(k.kleur)) + '">' +
-        svg(af ? 'kruis' : c.gedaan ? 'vink' : c.icoon, maat > 40 ? 28 : 22, c.gedaan ? 2.5 : 2) + '</span>' +
-        '<span class="ktekst' + (maat === 52 ? ' klein-label' : '') + '"><span class="kt">' + esc(c.klus) + '</span>' +
+        svg(af ? 'kruis' : c.gedaan ? 'vink' : c.icoon, maat > 34 ? 22 : 18, c.gedaan ? 2.5 : 2) + '</span>' +
+        '<span class="ktekst"><span class="kt">' + esc(c.klus) + '</span>' +
         (af ? '<span class="kmeta straf">niet echt gedaan · −' + af + '</span>' :
           c.aanbod ? '<span class="kmeta wacht">wacht op ' + esc((persoon(c.aanbod.naar) || {}).naam || '') + '</span>' :
           c.van ? '<span class="kmeta">van ' + esc((persoon(c.van) || {}).naam || '') + '</span>' : '') +
         '</span><span class="pdots">' + dots + '</span></button>';
     }).join('');
-    return '<section class="card" style="padding:18px"><div class="rij" style="gap:10px">' + av(k, 44) +
-      '<div><div style="font-size:18px;font-weight:900">' + esc(k.naam) + '</div><div class="klein">' + (k.leeftijd ? k.leeftijd + ' jaar' : '') + '</div></div></div>' +
-      '<div class="spaar"><div><span class="pts" style="color:' + esc(k.kleur) + '">' + pts + '</span> <span class="klein" style="font-size:14px">punten</span></div>' +
-      '<div style="font-size:15px;font-weight:800">' + euro(pts) + ' tegoed</div>' +
-      '<div class="klein" style="font-size:12px">Verdiend ' + euro((D.verdiend || {})[k.id] || 0) + ' · uitbetaald ' + euro((D.uitbetaald || {})[k.id] || 0) + '</div>' +
+    var mag = (D.extraKinderen || []).indexOf(k.id) >= 0;
+    var heeftDoel = !!((D.spaardoelen || {}).doelen || {})[k.id];
+    return '<section class="card kk"><div class="kkkop">' + av(k, 30) +
+      '<div class="kknaam"><b>' + esc(k.naam) + '</b><span class="klein">' + (k.leeftijd ? k.leeftijd + ' jaar' : '') + '</span></div>' +
+      (heeftDoel ? '' : '<button type="button" class="kkplus" data-act="doelOpen" data-id="' + esc(k.id) + '" aria-label="Spaardoel kiezen voor ' + esc(k.naam) + '" title="Spaardoel kiezen">' + svg('doel', 16) + '</button>') +
+      (mag ? '<button type="button" class="kkplus" data-act="extraNieuw" data-id="' + esc(k.id) + '" aria-label="Ik heb iets extra gedaan (' + esc(k.naam) + ')" title="Ik heb iets extra gedaan">+</button>' : '') + '</div>' +
+      '<div class="kkpts"><span class="pts" style="color:' + esc(k.kleur) + '">' + pts + '</span><span class="klein">punten</span><b>' + euro(pts) + '</b></div>' +
       '<div class="balk"><div style="width:' + (pts < 0 ? 0 : (25 - rest) / 25 * 100) + '%;background:' + esc(k.kleur) + '"></div></div>' +
-      '<div class="klein" style="font-size:12px">Nog ' + rest + ' punten tot de volgende euro</div>' + doelBlok(k, pts) + '</div>' +
-      aanbodBlok(k) + (knoppen || '<div class="leegtekst">Vandaag geen klusjes</div>') + extraLijst(k) + '</section>';
+      '<div class="klein kkrest" title="Verdiend ' + euro((D.verdiend || {})[k.id] || 0) + ' · uitbetaald ' + euro((D.uitbetaald || {})[k.id] || 0) + '">Nog ' + rest + ' punten tot de volgende euro</div>' +
+      (heeftDoel ? doelBlok(k, pts) : '') +
+      aanbodBlok(k) + (knoppen || '<div class="leegtekst">Vandaag geen klusjes</div>') + extraLijst(k, true) + '</section>';
   }).join('');
-  var metOuders = !mijnKind();
-  return '<main style="display:flex;flex-direction:column;gap:14px">' + wachtBalk() + '<div class="kids">' + kaarten + '</div>' + weekendBlok() + (metOuders ? ouderKolom() : '') +
-    '<div class="voet" style="align-items:center"><span>Tik op een klus en typ je pincode om hem af te vinken. 1–3 punten per klus · 25 punten = € 1</span>' +
+  var metOuders = !mk0;
+  var weekend = weekendBlok();
+  var voet = '<div class="kvoet"><span class="klein kvhint">Tik op een klus en typ je pincode om hem af te vinken · 25 punten = € 1</span>' + wachtKnop() +
     '<span class="chips"><button type="button" class="knop2" data-act="beoordeelOpen">+ Extra punten geven</button>' +
-    '<button type="button" class="knop2" data-act="beheerAan" style="display:inline-flex;align-items:center;gap:8px">' + svg('potlood', 18) + 'Klusjes beheren</button></span></div></main>';
+    '<button type="button" class="knop2" data-act="beheerAan" style="display:inline-flex;align-items:center;gap:8px">' + svg('potlood', 18) + 'Klusjes beheren</button></span></div>';
+  if (mk0) {
+    // telefoon van een kind: schakelaar Vandaag | Weekend, zodat de weekendklussen niet onderaan verdwijnen
+    var W = D.weekend || { klussen: [], doen: [] };
+    var vrij = W.klussen.filter(function (k) { return k.status === 'open' && wkVrij(k, 'za') + (k.dagen === 'beide' ? wkVrij(k, 'zo') : 0) > 0; }).length;
+    var sw = '<div class="kschakel" role="tablist"><button type="button" role="tab" aria-selected="' + (klTab !== 'weekend') + '" data-act="klTab" data-id="vandaag">Vandaag</button>' +
+      '<button type="button" role="tab" aria-selected="' + (klTab === 'weekend') + '" data-act="klTab" data-id="weekend">Weekend' + (vrij ? ' <span class="kbadge">' + vrij + '</span>' : '') + '</button></div>';
+    return '<main class="klov" style="display:flex;flex-direction:column;gap:12px">' + sw + (klTab === 'weekend' ? weekend : '<div class="kids">' + kaarten + '</div>') + '</main>';
+  }
+  return '<main class="klov" style="display:flex;flex-direction:column;gap:12px"><div class="kids">' + kaarten + '</div>' +
+    '<div class="klonder">' + weekend + ouderKolom() + '</div>' + voet + '</main>';
 }
 
 /** Klusjes die een broer of zus aan dit kind wil geven. */
@@ -1659,6 +1752,12 @@ function wachtend() { return (D.extra || []).filter(function (x) { return x.stat
 function wkWacht() {
   var W = D.weekend || { klussen: [], doen: [] };
   return { klaar: W.doen.filter(function (d) { return d.status === 'klaar'; }), voorstel: W.klussen.filter(function (k) { return k.status === 'voorstel'; }) };
+}
+
+function wachtKnop() {
+  var w = wachtend(), ww = wkWacht(), tot = w.length + ww.klaar.length + ww.voorstel.length;
+  if (!tot || mijnKind()) return '';
+  return '<button type="button" class="kwacht" data-act="beoordeelOpen">' + tot + (tot === 1 ? ' klus wacht' : ' klussen wachten') + ' op goedkeuring · Beoordelen</button>';
 }
 
 function wachtBalk() {
@@ -1681,7 +1780,7 @@ function gisteren() {
 function dagLabel(d) { return d === D.vandaag ? 'vandaag' : datumKort(d); }
 
 /** Extra klusjes van één kind (laatste 14 dagen) + knop om er een aan te melden. */
-function extraLijst(k) {
+function extraLijst(k, zonderKnop) {
   var mag = (D.extraKinderen || []).indexOf(k.id) >= 0;
   var mijn = (D.extra || []).filter(function (x) { return x.kind === k.id; });
   var lijst = mijn.filter(function (x) { return x.status === 'wacht'; }).concat(mijn.filter(function (x) { return x.status !== 'wacht'; })).slice(0, 5);
@@ -1693,6 +1792,7 @@ function extraLijst(k) {
       (x.status === 'wacht' ? '<button type="button" class="xknop" data-act="extraIntrek" data-id="' + esc(x.id) + '" aria-label="Aanmelding ' + esc(x.wat) + ' intrekken">×</button>' : '') + '</div>';
   }).join('');
   if (!mag && !rijen) return '';
+  if (zonderKnop) return rijen ? '<div class="kxtra">' + rijen + '</div>' : '';
   return '<div class="maal" style="background:transparent;padding:4px 0 0"><div class="kop"><span class="mtitel">Extra gedaan</span></div>' + rijen +
     (mag ? '<button type="button" class="snee plus" data-act="extraNieuw" data-id="' + esc(k.id) + '">+ Ik heb iets extra gedaan</button>' : '') + '</div>';
 }
@@ -1722,7 +1822,7 @@ function renderExtraForm(laag) {
 /* ---------------- weekendklussen ---------------- */
 
 function wkMax() { return (D.weekend && D.weekend.max) || 3; }
-function wkVrij(k) { return k.plekken - (D.weekend.doen || []).filter(function (d) { return d.klus === k.id && d.weekend === D.weekend.zaterdag; }).length; }
+function wkVrij(k, dag) { return k.plekken - (D.weekend.doen || []).filter(function (d) { return d.klus === k.id && d.weekend === D.weekend.zaterdag && (k.dagen !== 'beide' || d.dag === dag); }).length; }
 
 function weekendBlok() {
   var W = D.weekend; if (!W) return '';
@@ -1730,48 +1830,54 @@ function weekendBlok() {
   var zat = W.zaterdag, zon = (function () { var p = zat.split('-').map(Number); var d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + 1)); return d.getUTCFullYear() + '-' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2); })();
   var aanbod = W.klussen.filter(function (k) { return k.status === 'open'; });
   var voorstellen = W.klussen.filter(function (k) { return k.status === 'voorstel' && (!mk || k.voorstelVan === mk.id); });
+  var wkWie = function (d, k) {
+    var p = persoon(d.kind) || { naam: d.kind, kleur: '#9AA1B2' };
+    var dag = k.dagen === 'beide' || d.status === 'aangemeld' ? (d.dag === 'zo' ? 'zo' : 'za') : '';
+    var st = d.status === 'goed' ? '<span class="wkok">✓ +' + d.punten + '</span>' :
+      d.status === 'klaar' ? '<span class="wkwacht">wacht op ouders</span>' :
+      d.status === 'ouder' ? '<span class="klein">neemt over</span>' : '';
+    var knoppen = d.status === 'aangemeld' ? '<button type="button" class="knop wkklaar" data-act="wkKlaar" data-id="' + esc(d.id) + '">Klaar</button>' : '';
+    var weg = (d.status === 'aangemeld' || d.status === 'klaar' || d.status === 'ouder') ? '<button type="button" class="xknop" data-act="wkAf" data-id="' + esc(d.id) + '" aria-label="Afmelden voor ' + esc(k.wat) + '">×</button>' : '';
+    return '<span class="wkwie">' + av(p, 22) + '<b>' + esc(p.naam) + '</b>' + (dag ? '<span class="klein">' + (dag === 'zo' ? 'zo' : 'za') + '</span>' : '') + st + knoppen + weg + '</span>';
+  };
   var rijen = aanbod.map(function (k) {
     var doen = W.doen.filter(function (d) { return d.klus === k.id; });
-    var vrij = wkVrij(k);
-    var wie = doen.map(function (d) {
-      var p = persoon(d.kind) || { naam: d.kind, kleur: '#9AA1B2' };
-      var st = d.status === 'goed' ? '<span class="wkok">✓ +' + d.punten + '</span>' :
-        d.status === 'klaar' ? '<span class="wkwacht">wacht op ouders</span>' :
-        d.status === 'ouder' ? '<span class="klein">overgenomen</span>' :
-        '<span class="klein">' + (d.dag === 'zo' ? 'zondag' : 'zaterdag') + '</span>';
-      var knoppen = d.status === 'aangemeld' ? '<button type="button" class="knop wkklaar" data-act="wkKlaar" data-id="' + esc(d.id) + '">Klaar</button>' : '';
-      var weg = (d.status === 'aangemeld' || d.status === 'klaar' || d.status === 'ouder') ? '<button type="button" class="xknop" data-act="wkAf" data-id="' + esc(d.id) + '" aria-label="Afmelden voor ' + esc(k.wat) + '">×</button>' : '';
-      return '<div class="wkwie">' + av(p, 26) + '<b>' + esc(p.naam) + '</b>' + st + knoppen + weg + '</div>';
-    }).join('');
-    var acties = vrij > 0 ?
-      '<div class="wkacties"><button type="button" class="knop" data-act="wkAanmeld" data-id="' + esc(k.id) + '">Aanmelden</button>' +
-      (mk ? '' : '<button type="button" class="knop2" data-act="wkOver" data-id="' + esc(k.id) + '">Ouder neemt over</button>') + '</div>' : '';
-    return '<div class="wkrij"><div class="wktekst"><div class="wkwat">' + esc(k.wat) + '</div>' +
-      (k.omschrijving ? '<div class="klein">' + esc(k.omschrijving) + '</div>' : '') +
-      '<div class="klein">' + (vrij > 0 ? (k.plekken > 1 ? vrij + ' van ' + k.plekken + ' plekken vrij' : 'nog open') : 'vol') + (k.herhaal ? ' · elk weekend' : '') + '</div>' + wie + '</div>' +
-      '<div class="wkpunten"><b>' + k.punten + '</b><span>punten</span></div>' + acties + '</div>';
+    var beide = k.dagen === 'beide';
+    var sub = (beide ? 'za én zo apart' : k.plekken > 1 ? k.plekken + ' plekken' : '1 plek') + (k.herhaal ? ' · elk weekend' : '') + (k.omschrijving ? ' · ' + k.omschrijving : '');
+    var knoppen = '';
+    [['za', 'Zaterdag'], ['zo', 'Zondag']].forEach(function (o) {
+      if (!beide && o[0] === 'zo') return;
+      if (wkVrij(k, o[0]) <= 0) return;
+      knoppen += '<button type="button" class="knop wkaan" data-act="wkAanmeld" data-id="' + esc(k.id) + '" data-dag="' + (beide ? o[0] : '') + '">' + (beide ? o[1].slice(0, 2).toLowerCase() === 'za' ? 'Aanmelden za' : 'Aanmelden zo' : 'Aanmelden') + '</button>';
+    });
+    var over = '';
+    if (!mk && knoppen) over = '<button type="button" class="knop2 wkover" data-act="wkOver" data-id="' + esc(k.id) + '" data-dag="' + (beide ? (wkVrij(k, 'za') > 0 ? 'za' : 'zo') : '') + '" title="Niemand pakt hem op: een ouder doet hem zelf">Ouder neemt over</button>';
+    return '<div class="wkrij"><span class="icoon wkicoon">' + svg('overig', 18) + '</span>' +
+      '<div class="wktekst"><div class="wkwat">' + esc(k.wat) + '</div><div class="klein wksub">' + esc(sub) + '</div></div>' +
+      '<div class="wkpunten"><b>' + k.punten + '</b><span> pt</span></div><div class="wkacties">' + knoppen + over + '</div>' +
+      (doen.length ? '<div class="wkdoen">' + doen.map(function (d) { return wkWie(d, k); }).join('') + '</div>' : '') + '</div>';
   }).join('');
   var vr = voorstellen.map(function (k) {
     var p = persoon(k.voorstelVan) || { naam: k.voorstelVan };
-    return '<div class="wkrij voorstel"><div class="wktekst"><div class="wkwat">' + esc(k.wat) + '</div><div class="klein">Voorstel van ' + esc(p.naam) + ' · ' + k.punten + ' punten · wacht op goedkeuring</div></div></div>';
+    return '<div class="wkrij voorstel"><span class="icoon wkicoon">' + svg('overig', 18) + '</span><div class="wktekst"><div class="wkwat">' + esc(k.wat) + '</div><div class="klein wksub">Voorstel van ' + esc(p.naam) + ' · ' + k.punten + ' pt · wacht op goedkeuring</div></div></div>';
   }).join('');
-  return '<section class="card wkcard" aria-label="Weekendklussen"><div class="wkkop"><div><h2>Weekendklussen</h2>' +
-    '<div class="klein">Weekend ' + datumKort(zat) + ' – ' + datumKort(zon) + ' · meer punten verdienen (25 punten = € 1) · max. ' + wkMax() + ' per kind · aanmelden kan tot de klus klaar is</div></div>' +
-    '<div class="chips"><button type="button" class="knop" data-act="wkVoorstel">+ Draag zelf een klus aan</button>' +
-    '</div></div>' +
+  return '<section class="card wkcard" aria-label="Weekendklussen"><div class="wkkop"><h2>Weekendklussen</h2>' +
+    '<span class="klein">' + datumKort(zat) + ' – ' + datumKort(zon) + ' · max. ' + wkMax() + ' per kind</span><span style="flex:1"></span>' +
+    '<button type="button" class="knop2 wkvoor" data-act="wkVoorstel">+ Draag zelf aan</button></div>' +
     '<div class="wkrijen">' + (rijen || '<div class="leegtekst">Er staan nog geen weekendklussen. Een ouder zet ze klaar via Klusjes beheren.</div>') + vr + '</div></section>';
 }
 
 function wkKinderen() {
-  var ext = D.extraKinderen || [];
+  // Alle kinderen: wie niet zelf mag aanmelden (extra_kinderen) doet het samen met een ouder (ouderpincode).
   var mk = mijnKind();
-  return kinderen().filter(function (k) { return ext.indexOf(k.id) >= 0 && (!mk || mk.id === k.id); });
+  return kinderen().filter(function (k) { return !mk || mk.id === k.id; });
 }
 function wkKindChips(wkv) {
   return '<div class="chips">' + wkKinderen().map(function (k) {
     var aan = wkv.kind === k.id;
     return '<button type="button" class="keuze" data-act="wkKind" data-id="' + esc(k.id) + '" aria-pressed="' + aan + '"' +
-      (aan ? ' style="background:' + esc(k.kleur) + ';border-color:' + esc(k.kleur) + ';color:#101218"' : '') + '>' + esc(k.naam) + '</button>';
+      (aan ? ' style="background:' + esc(k.kleur) + ';border-color:' + esc(k.kleur) + ';color:#101218"' : '') + '>' + esc(k.naam) +
+      ((D.extraKinderen || []).indexOf(k.id) >= 0 ? '' : ' <span class="klein" style="display:inline;color:inherit;opacity:.7">(met ouder)</span>') + '</button>';
   }).join('') + '</div>';
 }
 function wkOpen(f) {
@@ -1787,9 +1893,10 @@ function renderWk(laag) {
     html = '<div class="overlay"><form class="detailbox klusform" data-form="wk" role="dialog" aria-modal="true" aria-label="Aanmelden voor weekendklus">' +
       '<h2>Aanmelden: ' + esc(k.wat) + '</h2><div class="klein" style="font-size:15px">' + k.punten + ' punten als papa of mama hem goedkeurt</div>' +
       '<div class="veldlabel">Wie ben je?</div>' + wkKindChips(f) +
-      '<div class="veldlabel">Welke dag?</div><div class="chips">' + [['za', 'Zaterdag'], ['zo', 'Zondag']].map(function (o) {
-        return '<button type="button" class="keuze" data-act="wkDag" data-id="' + o[0] + '" aria-pressed="' + (f.dag === o[0]) + '">' + o[1] + '</button>';
-      }).join('') + '</div>' +
+      (f.vast ? '<div class="veldlabel">Dag: <b>' + (f.dag === 'zo' ? 'zondag' : 'zaterdag') + '</b></div>' :
+        '<div class="veldlabel">Welke dag?</div><div class="chips">' + [['za', 'Zaterdag'], ['zo', 'Zondag']].map(function (o) {
+          return '<button type="button" class="keuze" data-act="wkDag" data-id="' + o[0] + '" aria-pressed="' + (f.dag === o[0]) + '">' + o[1] + '</button>';
+        }).join('') + '</div>') +
       '<div class="fout" style="text-align:left">' + esc(f.fout || '') + '</div>' +
       '<div class="chips"><button type="submit" class="knop">Verder</button><button type="button" class="knop2" data-act="wkSluit" style="align-self:center">Annuleren</button></div></form></div>';
   } else if (f.mode === 'voorstel') {
@@ -1803,7 +1910,7 @@ function renderWk(laag) {
       '<div class="chips"><button type="submit" class="knop">Verder</button><button type="button" class="knop2" data-act="wkSluit" style="align-self:center">Annuleren</button></div></form></div>';
   } else {
     var lijst = D.weekend.klussen.filter(function (x) { return x.status === 'open'; }).map(function (x) {
-      return '<div class="xrij"><span class="xw">' + esc(x.wat) + '<span class="klein">' + x.punten + ' punten · ' + x.plekken + (x.plekken === 1 ? ' plek' : ' plekken') + (x.herhaal ? ' · elk weekend' : ' · eenmalig') + '</span></span>' +
+      return '<div class="xrij"><span class="xw">' + esc(x.wat) + '<span class="klein">' + x.punten + ' punten · ' + x.plekken + (x.plekken === 1 ? ' plek' : ' plekken') + (x.dagen === 'beide' ? ' · za en zo apart' : '') + (x.herhaal ? ' · elk weekend' : ' · eenmalig') + '</span></span>' +
         '<button type="button" class="xknop" data-act="wkWeg" data-id="' + esc(x.id) + '" aria-label="' + esc(x.wat) + ' verwijderen">×</button></div>';
     }).join('');
     html = '<div class="overlay"><form class="detailbox klusform" data-form="wk" role="dialog" aria-modal="true" aria-label="Weekendklussen beheren">' +
@@ -1815,6 +1922,9 @@ function renderWk(laag) {
       '<div class="invoer" style="align-items:center"><label class="sr" for="wk-punten">Ander aantal punten</label><input id="wk-punten" class="puntveld" type="number" inputmode="numeric" min="1" max="50" value="' + esc(f.punten) + '"><span class="klein">punten (1–50)</span></div>' +
       '<div class="veldlabel">Hoeveel kinderen mogen deze klus doen?</div><div class="chips">' + [1, 2, 3, 4].map(function (n) {
         return '<button type="button" class="keuze" data-act="wkPlekken" data-id="' + n + '" aria-pressed="' + (f.plekken === n) + '">' + n + '</button>';
+      }).join('') + '</div>' +
+      '<div class="veldlabel">Hoe werkt de dag?</div><div class="chips">' + [['een', 'Kind kiest zaterdag of zondag'], ['beide', 'Zaterdag én zondag apart']].map(function (o) {
+        return '<button type="button" class="keuze" data-act="wkDagen" data-id="' + o[0] + '" aria-pressed="' + (f.dagen === o[0]) + '">' + o[1] + '</button>';
       }).join('') + '</div>' +
       '<div class="chips">' + [[true, 'Elk weekend'], [false, 'Eenmalig']].map(function (o) {
         return '<button type="button" class="keuze" data-act="wkHerhaal" data-id="' + o[0] + '" aria-pressed="' + (f.herhaal === o[0]) + '">' + o[1] + '</button>';
@@ -1832,7 +1942,7 @@ function wkSubmit() {
     var k = D.weekend.klussen.filter(function (x) { return x.id === f.klus; })[0];
     var al = D.weekend.doen.filter(function (d) { return d.kind === f.kind && d.weekend === D.weekend.zaterdag; });
     f.fout = !f.kind ? 'Kies wie je bent' : !f.dag ? 'Kies zaterdag of zondag' :
-      al.some(function (d) { return d.klus === f.klus; }) ? 'Je hebt je al aangemeld voor deze klus' :
+      al.some(function (d) { return d.klus === f.klus && (!f.vast || d.dag === f.dag); }) ? 'Je hebt je al aangemeld voor deze klus' :
       al.length >= wkMax() ? 'Je hebt al ' + wkMax() + ' weekendklussen. Meer kan niet.' : '';
     if (f.fout) { render(); return; }
     wk = null;
@@ -1851,19 +1961,19 @@ function wkSubmit() {
     f.fout = !f.wat ? 'Vul in wat de klus is' : !(f.punten >= 1 && f.punten <= 50) ? 'Kies 1 tot 50 punten' : '';
     if (f.fout) { render(); return; }
     ouderSessie.tot = Date.now() + 5 * 60000;
-    var nieuw = { id: 'nieuw' + Date.now(), wat: f.wat, omschrijving: f.omschrijving, punten: f.punten, plekken: f.plekken, herhaal: f.herhaal, voorstelVan: '', status: 'open' };
+    var nieuw = { id: 'nieuw' + Date.now(), wat: f.wat, omschrijving: f.omschrijving, punten: f.punten, plekken: f.plekken, herhaal: f.herhaal, dagen: f.dagen, voorstelVan: '', status: 'open' };
     D.weekend.klussen.push(nieuw);
-    bewaar('zetWeekendKlus', [f.wat, f.omschrijving, f.punten, f.plekken, f.herhaal, ouderSessie.pin]);
-    wk = { mode: 'beheer', kind: '', dag: '', wat: '', omschrijving: '', punten: 10, plekken: 1, herhaal: true, fout: '', focus: true }; render();
+    bewaar('zetWeekendKlus', [f.wat, f.omschrijving, f.punten, f.plekken, f.herhaal, f.dagen, ouderSessie.pin]);
+    wk = { mode: 'beheer', kind: '', dag: '', wat: '', omschrijving: '', punten: 10, plekken: 1, herhaal: true, dagen: 'een', fout: '', focus: true }; render();
   }
 }
 
 /** Acties van weekendklussen. Geeft true als de actie hier is afgehandeld. */
-function wkActie(act, id) {
-  if (act === 'wkAanmeld') { wkOpen({ mode: 'aanmelden', klus: id, kind: '', dag: 'za' }); return true; }
+function wkActie(act, id, dagArg) {
+  if (act === 'wkAanmeld') { var kk0 = D.weekend.klussen.filter(function (x) { return x.id === id; })[0] || {}; wkOpen({ mode: 'aanmelden', klus: id, kind: '', dag: dagArg || 'za', vast: kk0.dagen === 'beide' }); return true; }
   if (act === 'wkVoorstel') { wkOpen({ mode: 'voorstel', kind: '', wat: '', punten: 10 }); return true; }
   if (act === 'wkBeheer') {
-    var open = function () { wkOpen({ mode: 'beheer', kind: '', dag: '', wat: '', omschrijving: '', punten: 10, plekken: 1, herhaal: true }); };
+    var open = function () { wkOpen({ mode: 'beheer', kind: '', dag: '', wat: '', omschrijving: '', punten: 10, plekken: 1, herhaal: true, dagen: 'een' }); };
     if (ouderBeheer()) open(); else vraagOuderPin(open, 'Weekendklussen beheren', true);
     return true;
   }
@@ -1872,6 +1982,7 @@ function wkActie(act, id) {
   if (wk && act === 'wkDag') { wk.dag = id; render(); return true; }
   if (wk && act === 'wkPunt') { wk.punten = Number(id.split('|')[1]); render(); return true; }
   if (wk && act === 'wkPlekken') { wk.plekken = Number(id); render(); return true; }
+  if (wk && act === 'wkDagen') { wk.dagen = id; render(); return true; }
   if (wk && act === 'wkHerhaal') { wk.herhaal = id === 'true'; render(); return true; }
   if (wk && act === 'wkWeg') {
     if (!ouderBeheer()) return true;
@@ -1886,7 +1997,7 @@ function wkActie(act, id) {
     var kl = D.weekend.klussen.filter(function (x) { return x.id === id; })[0];
     var doe = function () {
       ouderSessie.tot = Date.now() + 5 * 60000;
-      bewaar('weekendOvernemen', [id, ouderSessie.pin]); zegt('Overgenomen door ' + ouderSessie.naam, '#9CC2FF');
+      bewaar('weekendOvernemen', [id, dagArg || 'za', ouderSessie.pin]); zegt('Overgenomen door ' + ouderSessie.naam, '#9CC2FF');
     };
     if (ouderActief() && ouderSessie.rol !== 'oppas') doe(); else vraagOuderPin(doe, 'Klus overnemen: ' + (kl ? kl.wat : ''), true);
     return true;
@@ -1981,7 +2092,8 @@ function wanneerTekst(c) {
 }
 
 function klusBeheer() {
-  var alle = D.alleKlusjes || [];
+  // 'Helpen met koken' ontstaat vanzelf bij Eten (per dag, eenmalig) en hoort niet in het beheer.
+  var alle = (D.alleKlusjes || []).filter(function (c) { return c.klus !== 'Helpen met koken'; });
   var rij = function (c, kleur) {
     var sub = c.punten + (c.punten === 1 ? ' punt' : ' punten') + ' · ' + wanneerTekst(c) +
       (c.kinderen.length > 1 ? ' · ' + c.kinderen.map(function (id) { var p = persoon(id); return p ? p.naam : id; }).join(' → ') : '') +
@@ -3058,26 +3170,31 @@ function samenBlok() {
 function ouderKolom() {
   var ok = D.ouderklussen || { lijst: [], gedaan: [] };
   var os = ouders();
+  if (!okQ.wie) okQ.wie = ((os.filter(function (o) { return ouderSessie && o.naam === ouderSessie.naam; })[0] || os[0] || {}).id) || 'samen';
   var lijst = ok.lijst.map(function (o) {
     var p = okPersoon(o.wie);
     var laat = o.datum && o.datum < D.vandaag;
     var wanneer = !o.datum ? 'deze week' : laat ? 'was ' + datumKort(o.datum) : datumKort(o.datum);
     return '<div class="oktegel' + (okWacht[o.id] ? ' wacht' : '') + '"><button type="button" class="okhoofd" data-act="okVink" data-id="' + esc(o.id) + '" aria-label="' + esc(o.wat + ' (' + p.naam + ')' + (okWacht[o.id] ? ' afgevinkt. Tik om terug te zetten' : ' afvinken')) + '">' +
-      '<span class="icoon" style="width:36px;height:36px;background:' + esc(p.kleur) + '26;color:' + esc(p.kleur) + '">' + svg(o.icoon, 20) + '</span>' +
-      '<span class="ktekst"><span class="kt">' + esc(o.wat) + '</span><span class="kmeta' + (laat ? ' laat' : '') + '">' + esc(p.naam + ' · ' + wanneer) + '</span></span></button>' +
+      '<span class="okvinkje">' + (okWacht[o.id] ? '✓' : '') + '</span>' +
+      '<span class="ktekst"><span class="kt">' + esc(o.wat) + '</span><span class="kmeta' + (laat ? ' laat' : '') + '">' + esc(wanneer) + '</span></span>' + av(p, 22) + '</button>' +
       '<button type="button" class="okweg" data-act="okBewerk" data-id="' + esc(o.id) + '" aria-label="' + esc(o.wat) + ' aanpassen">' + svg('potlood', 14) + '</button>' +
-'<button type="button" class="okweg" data-act="okWeg" data-id="' + esc(o.id) + '" aria-label="' + esc(o.wat) + ' van de lijst halen">' + svg('kruis', 14) + '</button></div>';
+      '<button type="button" class="okweg" data-act="okWeg" data-id="' + esc(o.id) + '" aria-label="' + esc(o.wat) + ' van de lijst halen">' + svg('kruis', 14) + '</button></div>';
   }).join('');
-  var gedaan = ok.gedaan.slice(0, 3).map(function (o) {
+  var gedaan = ok.gedaan.slice(0, 2).map(function (o) {
     var p = okPersoon(o.wie);
-    return '<div class="oktegel af"><span class="icoon" style="width:36px;height:36px;background:rgba(74,222,128,.16);color:var(--ja)">' + svg('vink', 20, 2.5) + '</span>' +
-      '<span class="ktekst"><span class="kt">' + esc(o.wat) + '</span><span class="kmeta">' + esc(p.naam + ' · ' + (o.datum === D.vandaag ? 'vandaag' : datumKort(o.datum))) + '</span></span></div>';
+    return '<div class="oktegel af"><span class="okvinkje klaar">✓</span>' +
+      '<span class="ktekst"><span class="kt">' + esc(o.wat) + '</span><span class="kmeta">' + esc(o.datum === D.vandaag ? 'vandaag' : datumKort(o.datum)) + '</span></span>' + av(p, 22) + '</div>';
   }).join('');
-  var meer = ok.gedaan.length > 3 ? '<span class="klein" style="align-self:center">en nog ' + (ok.gedaan.length - 3) + ' gedaan</span>' : '';
-  return '<section class="card ouderkol"><div class="kop" style="align-items:center;flex-wrap:wrap;gap:10px"><div class="rij" style="gap:6px">' + os.map(function (o) { return av(o, 30); }).join('') +
-    '<div style="margin-left:4px"><span style="font-size:17px;font-weight:900">Lijst van ' + esc(os.map(function (o) { return o.naam; }).join(' & ')) + '</span> <span class="klein">· zonder punten</span></div></div>' +
-    '<button type="button" class="knop2" data-act="okNieuw">+ Ouderklus</button></div>' +
-    '<div class="okbalk">' + (lijst || '<span class="leegtekst" style="font-size:14px;align-self:center">Niets op de lijst.</span>') + gedaan + meer + '</div></section>';
+  var wieK = os.concat([SAMEN]).map(function (p) {
+    return '<button type="button" class="keuze okq" data-act="okQWie" data-id="' + esc(p.id) + '" aria-pressed="' + (okQ.wie === p.id) + '">' + esc(p.naam) + '</button>';
+  }).join('');
+  return '<section class="card ouderkol"><div class="kop" style="align-items:center;gap:8px"><div class="rij" style="gap:4px">' + os.map(function (o) { return av(o, 26); }).join('') + '</div>' +
+    '<span class="okkop">Lijst van ' + esc(os.map(function (o) { return o.naam; }).join(' & ')) + '</span> <span class="klein">· zonder punten</span></div>' +
+    '<form class="okquick" data-form="okquick"><input id="ok-q" class="veld" type="text" maxlength="60" autocomplete="off" placeholder="Nieuwe ouderklus…" aria-label="Nieuwe ouderklus" value="' + esc(okQ.wat) + '">' +
+    '<span class="chips okwie">' + wieK + '</span><button type="submit" class="knop okadd">Toevoegen</button></form>' +
+    '<div class="okbalk">' + (lijst || '<span class="leegtekst" style="font-size:14px;align-self:center">Niets op de lijst.</span>') + gedaan + '</div>' +
+    '<button type="button" class="okmeer" data-act="okMeer">Met dag of soort klus…</button></section>';
 }
 
 var OK_ICONEN = [['gereedschap', 'Klussen'], ['lamp', 'Elektra'], ['verven', 'Verven'], ['schoon', 'Schoonmaken'],
@@ -3578,7 +3695,7 @@ document.addEventListener('click', function (ev) {
   }
   if (act === 'doelSluit') { spaarForm = null; render(); return; }
   if (act === 'doelWeg' && spaarForm) { bewaarSpaar('', 0); return; }
-  if (act.indexOf('wk') === 0 || act === 'vGoed' || act === 'vAf') { if (wkActie(act, id)) return; }
+  if (act.indexOf('wk') === 0 || act === 'vGoed' || act === 'vAf') { if (wkActie(act, id, b.getAttribute('data-dag') || '')) return; }
   if (act === 'extraNieuw') { extraForm = { kind: id, wat: '', datum: 'vandaag', voorstel: 2, fout: '', focus: true }; render(); return; }
   if (act === 'xSluit') { extraForm = null; render(); return; }
   if (act === 'xDatum' && extraForm) { extraForm.datum = id; render(); return; }
@@ -3870,6 +3987,13 @@ document.addEventListener('click', function (ev) {
     okForm = { wat: '', wie: id.slice(5), status: 'plan', datum: '', icoon: 'gereedschap', fout: '' };
     render(); return;
   }
+  if (act === 'klTab') { klTab = id; render(); return; }
+  if (act === 'okQWie') { var qi = document.getElementById('ok-q'); if (qi) okQ.wat = qi.value; okQ.wie = id; render(); var q2 = document.getElementById('ok-q'); if (q2) q2.focus(); return; }
+  if (act === 'okMeer') {
+    var qi2 = document.getElementById('ok-q'); if (qi2) okQ.wat = qi2.value;
+    okForm = { wat: okQ.wat, wie: okQ.wie || (ouders()[0] || {}).id, status: 'plan', datum: '', icoon: 'gereedschap', fout: '' };
+    okQ.wat = ''; render(); return;
+  }
   if (act === 'okNieuw') {
     okForm = { wat: '', wie: ouderSessie && ouderSessie.rol !== 'oppas' ? (ouders().filter(function (o) { return o.naam === ouderSessie.naam; })[0] || ouders()[0] || {}).id : (ouders()[0] || {}).id, status: 'gedaan', datum: '', icoon: 'gereedschap', fout: '' };
     render(); return;
@@ -4105,6 +4229,24 @@ document.addEventListener('submit', function (ev) {
     vraagKindPin(f.kind, f.wat + ' · voorstel ' + f.voorstel + ' punten', 'meldExtra', [f.kind, f.wat, datum, f.voorstel], 'Aangemeld! Papa of mama kijkt ernaar');
     return;
   }
+  if (ev.target.matches('[data-form="okquick"]')) {
+    ev.preventDefault();
+    var qw = (document.getElementById('ok-q').value || '').trim(); okQ.wat = qw;
+    if (!qw) { document.getElementById('ok-q').focus(); return; }
+    var qwie = okQ.wie || 'samen';
+    var qopslaan = function () {
+      ouderSessie.tot = Date.now() + 5 * 60000;
+      D.ouderklussen = D.ouderklussen || { lijst: [], gedaan: [] };
+      D.ouderklussen.lijst.push({ id: 'tijdelijk' + Date.now(), wat: qw, wie: qwie, icoon: 'gereedschap', datum: '', bedankt: 0 });
+      okQ.wat = '';
+      zegt('Op de lijst gezet', '#9CC2FF');
+      bewaar('zetOuderklus', [{ wat: qw, wie: qwie, icoon: 'gereedschap', status: 'plan', datum: '' }, ouderSessie.pin]);
+      render();
+      var q = document.getElementById('ok-q'); if (q) q.focus();
+    };
+    if (ouderBeheer()) qopslaan(); else vraagOuderPin(qopslaan, 'Ouderklus opslaan', true);
+    return;
+  }
   if (ev.target.matches('[data-form="wk"]')) { ev.preventDefault(); wkSubmit(); return; }
   if (ev.target.matches('[data-form="afspraak"]')) { ev.preventDefault(); bewaarAfspraak(); return; }
   if (ev.target.matches('[data-form="mee"]')) { ev.preventDefault(); voegMeeToe(document.getElementById('meeveld').value); return; }
@@ -4139,6 +4281,7 @@ document.addEventListener('input', function (ev) {
   if (extraForm && ev.target.id === 'x-wat') extraForm.wat = ev.target.value;
   if (spaarForm && ev.target.id === 's-doel') spaarForm.doel = ev.target.value;
   if (spaarForm && ev.target.id === 's-punten') { spaarForm.punten = ev.target.value; var se = document.getElementById('s-euro'); if (se) se.textContent = '= ' + euro(Number(ev.target.value) || 0); }
+  if (ev.target.id === 'ok-q') okQ.wat = ev.target.value;
   if (extraForm && ev.target.id === 'x-punten') extraForm.voorstel = Number(ev.target.value);
   if (wk && ev.target.id === 'wk-wat') wk.wat = ev.target.value;
   if (wk && ev.target.id === 'wk-oms') wk.omschrijving = ev.target.value;
