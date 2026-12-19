@@ -852,6 +852,8 @@ main.lj{max-width:1500px;margin:0 auto;width:100%}
 .ljrij{display:grid;grid-template-columns:44px minmax(120px,1.1fr) minmax(0,1.4fr) auto 118px;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:#12141A}
 .ljrij.wkend{box-shadow:inset 3px 0 0 #F2C14E}
 .ljrij.voorstel{opacity:.7;border:1.5px dashed #3A3F4C}
+.ljrij.weekklaar{opacity:.6;box-shadow:inset 3px 0 0 var(--ja)}
+.ljrij.beurt{box-shadow:inset 3px 0 0 #F2C14E;background:#1B1A12}
 .ljico{width:44px!important;height:44px!important;border-radius:12px;display:inline-flex;align-items:center;justify-content:center}
 .ljnaam{font-size:17px;font-weight:900;line-height:1.2}
 .ljsub{font-size:12px}
@@ -1085,6 +1087,8 @@ var ICONS = {
   agenda: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   trofee: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/>',
   taken: '<path d="M9 11l3 3 8-8"/><path d="M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h9"/>',
+  planten: '<path d="M12 21v-8"/><path d="M12 13c0-3.5-2.5-6-6-6 0 3.5 2.5 6 6 6z"/><path d="M12 11c0-3 2-5.5 6-5.5 0 3-2 5.5-6 5.5z"/><path d="M8 21h8l-1-4H9z"/>',
+  poot: '<circle cx="6" cy="11" r="1.8"/><circle cx="10" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="18.5" cy="11" r="1.8"/><path d="M12.2 11.5c-2.6 0-5.2 3-5.2 5.5 0 1.8 1.3 2.5 2.8 2.5 1 0 1.6-.5 2.4-.5s1.4.5 2.4.5c1.5 0 2.8-.7 2.8-2.5 0-2.5-2.6-5.5-5.2-5.5z"/>',
   kar: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.5 12h12L22 7H6.2"/>'
 };
 
@@ -1286,9 +1290,9 @@ function verschuifKlok() {
 }
 
 /* ---------------- versie ---------------- */
-var VERSIE = '2026-12-19 14:43';   // moet gelijk zijn aan VERSIE in Code.gs
+var VERSIE = '2026-12-19 15:37';   // moet gelijk zijn aan VERSIE in Code.gs
 var inGoogle = /googleusercontent/.test(location.hostname);
-function versieTekst(v) { var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/); return m ? (String(v) >= '2026-12-19' ? 'V4.0 · ' : '') + Number(m[3]) + ' ' + MAAND_KORT[Number(m[2]) - 1] + ' ' + m[4] : String(v || '?'); }
+function versieTekst(v) { var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/); return m ? (String(v) >= '2026-12-19 15:30' ? 'V4.1 · ' : String(v) >= '2026-12-19' ? 'V4.0 · ' : '') + Number(m[3]) + ' ' + MAAND_KORT[Number(m[2]) - 1] + ' ' + m[4] : String(v || '?'); }
 /** Draait de server (Apps Script) een nieuwere versie dan deze pagina? Dan zo snel als het kan herladen. */
 function versieCheck() {
   if (!D || !D.versie || D.versie === VERSIE || D.versie < VERSIE) return;
@@ -1639,6 +1643,7 @@ function vandaag() {
     '<section class="card"><div class="kop"><h2>Wie eet er mee?</h2><span class="klein">' + tel.ja + ' mee · ' + tel.nee + ' niet · ' + tel.onb + ' ?</span></div>' +
     menuRegel + '<div class="eters">' + eters + '</div></section>' +
     (mijnKind() || mijnOuder() ? '' : ouderBlok()) +
+    weekBeurtKaart() +
     (!mijnKind() && wachtBalk() ? '<section class="card" style="gap:4px"><div class="kop"><h2>Klusjes</h2></div><div style="padding:6px 0">' + wachtBalk() + '</div></section>' : '') +
     '</div></main>';
 }
@@ -1751,7 +1756,7 @@ var ljFilter = 'Alles';
 var LJ_GROEPEN = ['Dagelijks', 'Huis', 'Dieren', 'Weekend', 'Overig'];
 var LJ_KLEUR = { Dagelijks: '#9CC2FF', Huis: '#B28DFF', Dieren: '#4ADE80', Weekend: '#F2C14E', Overig: '#9AA1B2' };
 var LJ_PUNTEN = [1, 2, 3, 5, 8, 10, 15, 25];
-var LJ_ICONEN = ['opruimen', 'eten', 'was', 'kliko', 'water', 'schoon', 'dier', 'stofzuigen', 'vaatwasser', 'bed', 'boodschappen', 'koken', 'tuin', 'schoenen', 'papier', 'oppassen', 'overig'];
+var LJ_ICONEN = ['opruimen', 'eten', 'was', 'kliko', 'water', 'schoon', 'dier', 'stofzuigen', 'vaatwasser', 'bed', 'boodschappen', 'koken', 'tuin', 'schoenen', 'papier', 'oppassen', 'planten', 'poot', 'overig'];
 
 function ljData() { return D.lijst || { klussen: [], inteken: [], autoDagen: 3 }; }
 function ljAanbod() { return ljData().klussen.filter(function (k) { return !k.voorstel; }); }
@@ -1760,7 +1765,25 @@ function ljInt(id) { return ljData().inteken.filter(function (d) { return d.id =
 function ljOpenRijen(klusId) {
   return ljData().inteken.filter(function (d) { return d.klus === klusId && (d.status === 'gepland' || d.status === 'klaar' || d.status === 'ouder'); });
 }
-function ljVol(k) { return k.plekken > 0 && ljOpenRijen(k.id).length >= k.plekken; }
+function ljWd(datum) { var p = String(datum).split('-'); return (new Date(+p[0], +p[1] - 1, +p[2]).getDay() + 6) % 7; }
+function ljPlus(datum, n) { var p = String(datum).split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2] + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+/** Weekklus: alle intekeningen van deze week (niet afgekeurd). */
+function ljWeekRijen(k) {
+  var ma = ljPlus(D.vandaag, -ljWd(D.vandaag)), zo = ljPlus(ma, 6);
+  return ljData().inteken.filter(function (d) { return d.klus === k.id && d.status !== 'afgekeurd' && d.datum >= ma && d.datum <= zo; });
+}
+function ljVol(k) {
+  if (k.perweek > 0 && ljWeekRijen(k).length >= k.perweek) return true;
+  return k.plekken > 0 && ljOpenRijen(k.id).length >= k.plekken;
+}
+/** Weekklus die deze week helemaal klaar en goedgekeurd is. */
+function ljWeekKlaar(k) { var r = k.perweek > 0 ? ljWeekRijen(k) : []; return k.perweek > 0 && r.length >= k.perweek && r.every(function (d) { return d.status === 'goed'; }); }
+function ljWeekTekst(k) {
+  if (!(k.perweek > 0)) return '';
+  var nog = k.perweek - ljWeekRijen(k).length;
+  return k.perweek + '× per week' + (k.perweek > 1 && nog > 0 && nog < k.perweek ? ' (nog ' + nog + ')' : '') + (k.dag ? ' · ' + DAG_VOL[DAG_KORT[k.dag - 1]] : '');
+}
+function ljAanDeBeurt(k) { return k.perweek > 0 && k.dag === ljWd(D.vandaag) + 1 && !ljVol(k); }
 /** Hoe vaak dit kind deze klus vandaag al heeft (ingetekend of gedaan). */
 function ljAantalVandaag(klusId, kind) {
   return ljData().inteken.filter(function (d) {
@@ -1791,20 +1814,26 @@ function ljChip(d) {
 
 function ljRij(k, mk) {
   var rijen = ljData().inteken.filter(function (d) {
-    return d.klus === k.id && (d.status === 'gepland' || d.status === 'klaar' || d.status === 'ouder' || (d.status === 'goed' && d.op === D.vandaag));
+    return d.klus === k.id && (d.status === 'gepland' || d.status === 'klaar' || d.status === 'ouder' || (d.status === 'goed' && (k.perweek > 0 ? ljWeekRijen(k).indexOf(d) >= 0 : d.op === D.vandaag)));
   });
   var vol = ljVol(k);
+  var weekKlaar = ljWeekKlaar(k);
+  var weekBezet = k.perweek > 0 && vol && !weekKlaar;
   var mijn = mk ? rijen.filter(function (d) { return d.kind === mk.id && d.status === 'gepland'; })[0] : null;
   var mijnKlaar = mk ? rijen.filter(function (d) { return d.kind === mk.id && d.status === 'klaar'; })[0] : null;
   var knop;
   if (mijn) knop = '<button type="button" class="knop ljklaar" data-act="ljKlaarKnop" data-id="' + esc(mijn.id) + '">Klaar!</button>';
   else if (mijnKlaar) knop = '<span class="ljwacht">wacht op ouder</span>';
   else if (mk && ljAantalVandaag(k.id, mk.id) >= k.perdag) knop = '<span class="ljwacht ok">Gedaan ✓</span>';
+  else if (weekKlaar) knop = '<span class="ljwacht ok">Deze week ✓</span>';
+  else if (weekBezet && !rijen.some(function (d) { return d.status === 'gepland' && (!mk || d.kind !== mk.id); })) knop = '<span class="ljwacht">bezet</span>';
   else if (vol) knop = '<button type="button" class="knop2 ljknop" data-act="ljInteken" data-id="' + esc(k.id) + '">Overnemen</button>';
   else knop = '<button type="button" class="knop ljknop" data-act="ljInteken" data-id="' + esc(k.id) + '" aria-label="Intekenen voor ' + esc(k.klus) + '">Intekenen</button>';
   var kleur = LJ_KLEUR[k.groep] || LJ_KLEUR.Overig;
-  var sub = esc(k.groep) + (k.plekken ? ' · ' + k.plekken + (k.plekken === 1 ? ' plek' : ' plekken') : '') + (k.perdag > 1 ? ' · ' + k.perdag + '× per dag' : '');
-  return '<div class="ljrij' + (k.groep === 'Weekend' ? ' wkend' : '') + '"><span class="icoon ljico" style="background:' + kleur + '26;color:' + kleur + '">' + svg(k.icoon, 22) + '</span>' +
+  var sub = esc(k.groep) + (k.plekken ? ' · ' + k.plekken + (k.plekken === 1 ? ' plek' : ' plekken') : '') + (k.perdag > 1 && !(k.perweek > 0) ? ' · ' + k.perdag + '× per dag' : '') + (k.perweek > 0 ? ' · ' + ljWeekTekst(k) : '');
+  if (weekKlaar) { var wd = rijen.filter(function (d) { return d.status === 'goed'; }); sub = 'Gedaan door ' + wd.map(function (d) { return (persoon(d.kind) || { naam: d.kind }).naam + ', ' + DAG_KORT[ljWd(d.datum)]; }).join(' en ') + ' · terug op maandag'; }
+  else if (ljAanDeBeurt(k)) sub = 'Vandaag aan de beurt · ' + ljWeekTekst(k);
+  return '<div class="ljrij' + (k.groep === 'Weekend' ? ' wkend' : '') + (weekKlaar ? ' weekklaar' : '') + (ljAanDeBeurt(k) ? ' beurt' : '') + '"><span class="icoon ljico" style="background:' + kleur + '26;color:' + kleur + '">' + svg(k.icoon, 22) + '</span>' +
     '<div class="ljtekst"><div class="ljnaam">' + esc(k.klus) + (k.groep === 'Weekend' ? ' <span class="ljtag">Weekend</span>' : '') + '</div><div class="klein ljsub">' + sub + '</div></div>' +
     '<div class="ljchips">' + rijen.map(ljChip).join('') + '</div>' +
     '<div class="ljpt"><b>' + k.punten + '</b> pt</div><div class="ljact">' + knop + '</div></div>';
@@ -1932,6 +1961,14 @@ function wachtKnop() {
   return '<button type="button" class="kwacht" data-act="beoordeelOpen">' + tot + (tot === 1 ? ' klus wacht' : ' klussen wachten') + ' op goedkeuring · Beoordelen</button>';
 }
 
+function weekBeurtKaart() {
+  var l = ljAanbod().filter(ljAanDeBeurt);
+  if (!l.length) return '';
+  return '<section class="card" style="gap:4px"><div class="kop"><h2>Weekklus vandaag</h2></div><div style="padding:6px 0;display:flex;flex-direction:column;gap:6px">' + l.map(function (k) {
+    return '<button type="button" class="knop2" data-act="tab" data-id="klusjes" style="display:flex;align-items:center;gap:10px;text-align:left">' + svg(k.icoon, 22) + '<span style="flex:1"><b>' + esc(k.klus) + '</b><br><span class="klein">' + ljWeekTekst(k) + ' · ' + k.punten + ' pt</span></span></button>';
+  }).join('') + '</div></section>';
+}
+
 function wachtBalk() {
   var w = wachtend();
   var mk = mijnKind();
@@ -1959,7 +1996,7 @@ function renderLj(laag) {
   if (f.mode === 'inteken') {
     var k = ljKlus(f.klus) || { klus: '?', punten: 0 };
     var vol = ljVol(k);
-    var opties = (vol ? [['overnemen', 'Overnemen van iemand']] : [['gepland', 'Ik ga het doen']]).concat([['vandaag', 'Ik heb het al gedaan'], ['gisteren', 'Gisteren gedaan']]);
+    var opties = (vol ? [['overnemen', 'Overnemen van iemand']] : [['gepland', 'Ik ga het doen']]).concat(k.perweek > 0 && vol ? [] : [['vandaag', 'Ik heb het al gedaan'], ['gisteren', 'Gisteren gedaan']]);
     var slots = f.wanneer === 'overnemen' ? ljOpenRijen(k.id).filter(function (d) { return d.status === 'gepland' && d.kind !== f.kind; }) : [];
     html = '<div class="overlay"><form class="detailbox klusform" data-form="ljinteken" role="dialog" aria-modal="true" aria-label="Intekenen">' +
       '<h2>' + esc(k.klus) + '</h2><div class="klein" style="font-size:15px">' + k.punten + ' punten als papa of mama het goedkeurt</div>' +
@@ -2034,8 +2071,8 @@ function ljSubmit() {
 
 function ljBeheerOpen(id) {
   var k = id ? ljKlus(id) : null;
-  ljf = k ? { id: k.id, klus: k.klus, punten: k.punten, icoon: k.icoon, groep: k.groep, plekken: k.plekken, perdag: k.perdag, fout: '', bevestig: false, focus: false } :
-    { id: '', klus: '', punten: 5, icoon: 'opruimen', groep: 'Huis', plekken: 0, perdag: 1, fout: '', bevestig: false, focus: true };
+  ljf = k ? { id: k.id, klus: k.klus, punten: k.punten, icoon: k.icoon, groep: k.groep, plekken: k.plekken, perdag: k.perdag, perweek: k.perweek || 0, dag: k.dag || 0, fout: '', bevestig: false, focus: false } :
+    { id: '', klus: '', punten: 5, icoon: 'opruimen', groep: 'Huis', plekken: 0, perdag: 1, perweek: 0, dag: 0, fout: '', bevestig: false, focus: true };
   render();
 }
 
@@ -2051,7 +2088,9 @@ function renderLjf(laag) {
     '<div class="veldlabel">Soort</div><div class="chips">' + LJ_GROEPEN.map(function (g) { return btn('ljfGroep', g, f.groep === g, g); }).join('') + '</div>' +
     '<div class="veldlabel">Icoon</div><div class="chips">' + LJ_ICONEN.map(function (i) { return btn('ljfIcoon', i, f.icoon === i, svg(i, 22), ' aria-label="Icoon ' + i + '"'); }).join('') + '</div>' +
     '<div class="veldlabel">Hoeveel kinderen tegelijk? <span class="klein">0 = geen limiet</span></div><div class="chips">' + [0, 1, 2, 3, 4].map(function (n) { return btn('ljfPlek', n, f.plekken === n, n === 0 ? 'Geen limiet' : n); }).join('') + '</div>' +
-    '<div class="veldlabel">Hoe vaak per kind per dag?</div><div class="chips">' + [1, 2, 3].map(function (n) { return btn('ljfPerdag', n, f.perdag === n, n + '×'); }).join('') + '</div>' +
+    '<div class="veldlabel">Hoe vaak?</div><div class="chips">' + btn('ljfPerweek', 0, !f.perweek, 'Elke dag opnieuw') + btn('ljfPerweek', 1, f.perweek === 1, '1× per week') + btn('ljfPerweek', 2, f.perweek === 2, '2× per week') + '</div>' +
+    (f.perweek > 0 ? '<div class="veldlabel">Voorkeursdag <span class="klein">op die dag staat hij bovenaan en komt er een melding</span></div><div class="chips">' + btn('ljfDag', 0, !f.dag, 'Geen') + DAG_KORT.map(function (d, i) { return btn('ljfDag', i + 1, f.dag === i + 1, d); }).join('') + '</div>' :
+      '<div class="veldlabel">Hoe vaak per kind per dag?</div><div class="chips">' + [1, 2, 3].map(function (n) { return btn('ljfPerdag', n, f.perdag === n, n + '×'); }).join('') + '</div>') +
     '<div class="fout" style="text-align:left" aria-live="assertive">' + esc(f.fout || '') + '</div>' +
     '<div class="kiesknoppen" style="justify-content:space-between;width:100%"><div class="chips"><button type="submit" class="knop">Opslaan</button>' +
     '<button type="button" class="knop2" data-act="ljfSluit" style="align-self:center">Annuleren</button></div>' + weg + '</div></form></div>';
@@ -2067,11 +2106,11 @@ function ljfSubmit() {
   if (!ouderBeheer()) { vraagOuderPin(function () { render(); ljfSubmit(); }, 'Klusjes beheren', true); return; }
   ouderSessie.tot = Date.now() + 5 * 60000;
   var bestaand = f.id ? ljKlus(f.id) : null;
-  var nieuw = { id: f.id || 'nieuw' + Date.now(), klus: f.klus, punten: f.punten, icoon: f.icoon, groep: f.groep, plekken: f.plekken, perdag: f.perdag, voorstel: false, voorstelVan: '' };
+  var nieuw = { id: f.id || 'nieuw' + Date.now(), klus: f.klus, punten: f.punten, icoon: f.icoon, groep: f.groep, plekken: f.plekken, perdag: f.perdag, perweek: f.perweek || 0, dag: f.perweek ? f.dag || 0 : 0, voorstel: false, voorstelVan: '' };
   if (bestaand) Object.assign(bestaand, nieuw); else ljData().klussen.push(nieuw);
   ljf = null;
   zegt(f.id ? 'Klus aangepast' : 'Klus toegevoegd', '#9CC2FF');
-  bewaar('lijstZet', [f.id, f.klus, f.punten, f.icoon, f.groep, f.plekken, f.perdag, ouderSessie.pin]);
+  bewaar('lijstZet', [f.id, f.klus, f.punten, f.icoon, f.groep, f.plekken, f.perdag, f.perweek || 0, f.perweek ? f.dag || 0 : 0, ouderSessie.pin]);
 }
 
 /** Alle acties van de lijst. Geeft true als de actie hier is afgehandeld. */
@@ -2156,6 +2195,8 @@ function ljActie(act, id) {
   if (ljf && act === 'ljfIcoon') { ljf.icoon = id; render(); return true; }
   if (ljf && act === 'ljfPlek') { ljf.plekken = Number(id); render(); return true; }
   if (ljf && act === 'ljfPerdag') { ljf.perdag = Number(id); render(); return true; }
+  if (ljf && act === 'ljfPerweek') { ljf.perweek = Number(id); if (!ljf.perweek) ljf.dag = 0; render(); return true; }
+  if (ljf && act === 'ljfDag') { ljf.dag = Number(id); render(); return true; }
   if (ljf && act === 'ljfWeg') {
     if (!ljf.bevestig) { ljf.bevestig = true; render(); return true; }
     if (!ouderBeheer()) { vraagOuderPin(function () { render(); }, 'Klusjes beheren', true); return true; }
