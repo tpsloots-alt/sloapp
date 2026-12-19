@@ -1290,9 +1290,9 @@ function verschuifKlok() {
 }
 
 /* ---------------- versie ---------------- */
-var VERSIE = '2026-12-19 15:37';   // moet gelijk zijn aan VERSIE in Code.gs
+var VERSIE = '2026-12-19 16:59';   // moet gelijk zijn aan VERSIE in Code.gs
 var inGoogle = /googleusercontent/.test(location.hostname);
-function versieTekst(v) { var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/); return m ? (String(v) >= '2026-12-19 15:30' ? 'V4.1 · ' : String(v) >= '2026-12-19' ? 'V4.0 · ' : '') + Number(m[3]) + ' ' + MAAND_KORT[Number(m[2]) - 1] + ' ' + m[4] : String(v || '?'); }
+function versieTekst(v) { var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})$/); return m ? (String(v) >= '2026-12-19 16:55' ? 'V4.2 · ' : String(v) >= '2026-12-19 15:30' ? 'V4.1 · ' : String(v) >= '2026-12-19' ? 'V4.0 · ' : '') + Number(m[3]) + ' ' + MAAND_KORT[Number(m[2]) - 1] + ' ' + m[4] : String(v || '?'); }
 /** Draait de server (Apps Script) een nieuwere versie dan deze pagina? Dan zo snel als het kan herladen. */
 function versieCheck() {
   if (!D || !D.versie || D.versie === VERSIE || D.versie < VERSIE) return;
